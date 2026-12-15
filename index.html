@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extras Converting</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="Extras del área de Converting: quién va cada día, en vivo.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Extras">
+<script src="config.js"></script>
+<script type="module">
+// Conexión con Firebase (base de datos en vivo). Los datos de conexión están en config.js
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,getDoc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+try{const app=initializeApp(window.FIREBASE_CONFIG);const db=getFirestore(app);window.FB={ref:doc(db,"equipo","extras"),getDoc,setDoc,onSnapshot};}
+catch(e){window.FB=null;console.error(e);}
+window.dispatchEvent(new Event("fb-listo"));
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="s1.css">
+<link rel="stylesheet" href="s2.css">
+<link rel="stylesheet" href="s3.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="margin-bottom:4px"><h1>Extras · Converting</h1><span class="sp"></span><span class="live" id="live"><i></i><span id="liveT">Conectando…</span></span></div>
+  <div class="small muted" id="modo" style="margin-bottom:8px"></div>
+  <select id="yo" class="yo2" aria-label="¿Quién sos?"></select>
+  <div class="card aviso" id="aviso" hidden></div>
+
+  <div class="card hoy2" id="hoy2"></div>
+
+  <div class="card bis">
+    <div class="bnav"><button class="btn sm" id="wPrev" aria-label="Bisemana anterior">‹</button><b id="wLabel"></b><button class="btn sm" id="wHoy">Hoy</button><button class="btn sm" id="wNext" aria-label="Bisemana siguiente">›</button></div>
+    <div id="grid"></div>
+    <div class="ley" id="ley"></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:6px"><h2>Quién va</h2><span class="sp"></span><button class="btn sm" id="bWa">📲 WhatsApp</button></div>
+    <div id="quien"></div>
+  </div>
+
+  <details class="card"><summary>Ver día por día (turnos de cada día)</summary><div id="weeks" style="margin-top:10px"></div></details>
+  <details class="card" style="margin-top:14px"><summary>¿Cuántos extras lleva cada uno?</summary><div class="small muted" style="margin-top:6px">Cuenta las 2 semanas que ves y las 4 anteriores.</div><div class="cnt" id="cnt"></div></details>
+  <details class="card edonly" id="eq"><summary>Mi gente (nombres, puestos, día/noche y ausencias)</summary><div id="eqBody"></div></details>
+  <details class="card edonly" id="aj"><summary>Ajustes</summary><div id="ajBody"></div></details>
+  <div class="muted small" id="status">Cargando…</div>
+  <div class="row" style="margin-top:10px"><button class="btn sm" id="bInst" hidden>📲 Instalar app</button><button class="btn sm" id="bLink">🔗 Compartir link</button></div>
+  <div class="muted small" style="margin-top:8px">Versión 18 · 15 dic · web</div>
+</div>
+<div class="overlay" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="errbox" style="display:none;position:fixed;top:0;left:0;right:0;z-index:200;background:#c42222;color:#fff;padding:10px 14px;font:700 13px system-ui"></div>
+
+<script src="a1.js"></script>
+<script src="a2.js"></script>
+<script src="a3.js"></script>
+<script src="a4.js"></script>
+<script src="a5.js"></script>
+<script src="a6.js"></script>
+<script src="a7.js"></script>
+<script src="a8.js"></script>
+<script src="a9.js"></script>
+</body>
+</html>
